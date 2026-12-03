@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import AuthLinks from "./AuthLinks";
 
 const links = [
   { href: "/printers", label: "Find printers" },
@@ -22,12 +23,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <Link
-            href="/login"
-            className="hidden rounded-[10px] border border-line bg-card px-4 py-2 text-sm font-semibold md:inline-block"
-          >
-            Log in
-          </Link>
+          <AuthLinks />
           <Link
             href="/submit-enquiry"
             className="rounded-[10px] bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
@@ -46,9 +42,7 @@ export default function SiteHeader() {
                   {l.label}
                 </Link>
               ))}
-              <Link href="/login" className="block rounded-lg px-3 py-2 text-sm hover:bg-paper">
-                Log in
-              </Link>
+              <AuthLinks variant="menu" />
             </div>
           </details>
         </div>
